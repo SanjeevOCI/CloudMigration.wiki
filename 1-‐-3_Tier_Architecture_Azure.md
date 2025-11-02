@@ -12,13 +12,17 @@
 
 ## **Source(OCI) vs Destination(Azure) Network Details**
 
-**Source OCI design includes:**
-- **Spoke VCN:** `10.1.0.0/16`  
-- **Web Subnet:** `10.1.1.0/24` — attached to Internet Gateway  
-- **App Subnet:** `10.1.2.0/24` — private  
-- **DB Subnet:** `10.1.3.0/24` — private (database tier)
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+Layer | Resource Type | Source (OCI) | Destination (Azure) | Address Space / CIDR | Purpose / Notes
+-- | -- | -- | -- | -- | --
+Hub | Hub Network | Hub VCN | Hub VNet | OCI: 10.0.0.0/16 → Azure: 172.16.0.0/16 | Centralized services (Bastion, Firewall/NVA, ER/GC gateway) and routing hub
+Spoke | Spoke Network | Spoke VCN | Spoke VNet | OCI: 10.1.0.0/16 → Azure: 172.17.0.0/16 | App landing zone with Web/App/DB tiers; peered to Hub
 
-This serves as the reference point for our migration to Azure.
+</body></html><!--EndFragment-->
+</body>
+</html>
 
 ---
 
