@@ -12,20 +12,17 @@
 
 ## **Source(OCI) vs Destination(Azure) Network Details**
 
-<html>
-<body>
-<!--StartFragment--><h3 data-start="153" data-end="198"><strong data-start="157" data-end="198">1️⃣ Hub / Spoke (VNet / VCN) Overview</strong></h3>
-<div class="_tableContainer_1rjym_1"><div tabindex="-1" class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse">
-Layer | Resource Type | Source (OCI) | Destination (Azure) | Address Space / CIDR | Purpose / Notes
--- | -- | -- | -- | -- | --
-Hub | Hub Network | Hub VCN | Hub VNet | OCI: 10.0.0.0/16 → Azure: 172.16.0.0/16 | Centralized services (Bastion, Firewall/NVA, ER/GC gateway) and routing hub
-Spoke | Spoke Network | Spoke VCN | Spoke VNet | OCI: 10.1.0.0/16 → Azure: 172.17.0.0/16 | Application landing zone with Web/App/DB tiers; peered to Hub
+| Layer | Resource Type | Source (OCI) | Destination (Azure) | Address Space / CIDR | Purpose / Notes |
+|--------|----------------|---------------|----------------------|----------------------|-----------------|
+| Hub | Hub Network | Hub VCN | Hub VNet | OCI: 10.0.0.0/16 → Azure: 172.16.0.0/16 | Centralized services (Bastion, Firewall/NVA, ER/GC gateway) and routing hub |
+| Spoke | Spoke Network | Spoke VCN | Spoke VNet | OCI: 10.1.0.0/16 → Azure: 172.17.0.0/16 | App landing zone with Web/App/DB tiers; peered to Hub |
 
-</div></div>
-<hr data-start="1505" data-end="1508">
-<p data-start="1510" data-end="1718" data-is-last-node="" data-is-only-node="">Would you like me to add a <strong data-start="1537" data-end="1554">third section</strong> for “Hub Subnets (Bastion + Gateway)” below these — matching</p><!--EndFragment-->
-</body>
-</html>
+| Tier | Source (OCI) Subnet | CIDR (OCI) | Internet Exposure | Destination (Azure) Subnet | CIDR (Azure) | Internet Exposure | Notes |
+|------|----------------------|-------------|-------------------|-----------------------------|---------------|-------------------|-------|
+| Web | Web Subnet | 10.1.1.0/24 | Public (via Internet Gateway) | Web Subnet (Spoke) | 172.17.1.0/24 | Public (via Application Gateway with Public IP) | Remove separate “AppGateway tier”; place App Gateway in Web subnet |
+| App | App Subnet | 10.1.2.0/24 | Private | App Subnet (Spoke) | 172.17.2.0/24 | Private | Host App VMs/AKS; restrict inbound via NSG; egress via Hub NAT/Firewall if used |
+| DB | DB Subnet | 10.1.3.0/24 | Private | DB Subnet (Spoke) | 172.17.3.0/24 | Private | Managed DB/DB VMs; tight NSG rules; no direct Internet |
+
 
 ---
 
