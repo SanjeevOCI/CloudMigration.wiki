@@ -10,12 +10,7 @@
 
 ---
 
-## **What is the source OCI architecture?**
-
-We are migrating an existing **3-Tier architecture** from **Oracle Cloud Infrastructure (OCI)** to Azure.
-
-👉 Refer to the original OCI Lab for details:  
-🔗 [OCI 3-Tier Architecture Lab](https://github.com/SanjeevOCI/Ocidocs/wiki/60-%E2%80%90-3-Tier-Architecture)
+## **Source(OCI) vs Destination(Azure) Network Details**
 
 **Source OCI design includes:**
 - **Spoke VCN:** `10.1.0.0/16`  
@@ -39,21 +34,6 @@ Our **target architecture on Azure** mirrors the OCI 3-Tier layout with Azure sp
 
 **Traffic flow:**  
 Application Gateway → AppVM (App Subnet) → Autonomous DB (DB Subnet)
-
----
-
-## **What is the mind map of services?**
-
-Before building, visualize the overall solution:
-
-- **Networking:** VNet, Subnets, NSGs, (optional) UDRs  
-- **Compute:** WebVM (optional), AppVM (from Managed Image)  
-- **Ingress:** Application Gateway (L7 public ingress)  
-- **Database:** Oracle Autonomous Database (Oracle Database@Azure)  
-- **Security:** NSGs, subnet isolation, private endpoints, firewall rules  
-- **Management & Access:** Resource Groups, SSH from WebVM, Run Command, Bastion (optional)
-
-This **mind map** clarifies what’s being built and why at each step.
 
 ---
 
