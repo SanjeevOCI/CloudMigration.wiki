@@ -26,22 +26,6 @@
 
 ---
 
-
-## **What is the destination Azure architecture?**
-
-Our **target architecture on Azure** mirrors the OCI 3-Tier layout with Azure specifics (notably a **dedicated subnet** for Application Gateway):
-
-- **Spoke VNet:** `172.16.0.0/16`  
-- **Spoke_Web_Subnet:** `172.16.1.0/24` — optional WebVM  
-- **Spoke_App_Subnet:** `172.16.2.0/24` — private AppVM  
-- **Spoke_DB_Subnet:** `172.16.3.0/24` — delegated/private endpoint for Oracle Autonomous DB  
-- **AppGatewaySubnet:** `172.16.10.0/24` — dedicated subnet for Application Gateway (required)
-
-**Traffic flow:**  
-Application Gateway → AppVM (App Subnet) → Autonomous DB (DB Subnet)
-
----
-
 ## **OCI vs Azure Services Mapping**
 
 Maintain a simple **Excel or table** to track service mapping and progress:
